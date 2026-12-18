@@ -5,6 +5,7 @@ Jeu 3D réalisé avec Unity, pour le projet de BUT3 MMI (IUT de Limoges).
 ## ▶ Jouer
 
 - **Dans le navigateur :** https://addemzbalah.github.io/mini-rocket-league-unity/
+  Attendre la fin du chargement, **cliquer dans le jeu** (pour que le clavier soit pris en compte), puis appuyer sur **Entrée**.
 - **Sur Windows :** télécharger [`Builds/MiniRocketLeague-Windows.zip`](Builds/MiniRocketLeague-Windows.zip), le dézipper puis lancer `MiniRocketLeague.exe`.
 - **Dans Unity :** ouvrir le dossier du dépôt avec **Unity 6000.6.8f1**, puis la scène `Assets/Scenes/RocketLeague.unity` et appuyer sur Play.
 
@@ -52,6 +53,14 @@ Des pastilles de boost apparaissent pendant le match : roule dessus pour remplir
 | `But.cs` | trigger au fond des cages | `OnTriggerEnter` (5) |
 | `GestionMatch.cs` | score, chrono, règles, pause, fin, R | textes de l'interface (7), `Terminer`, R + `LoadScene`, Échap + `timeScale`, son `PlayOneShot` (8) |
 | `Clignoter.cs` | fait clignoter « Appuie sur Entrée » | `Mathf.Sin` (2) |
+
+## Autres fichiers du projet
+
+Le projet est parti du modèle de tutoriel de Unity (« Get Started »). Ces éléments ne font **pas** partie du jeu :
+- la scène `Assets/Scenes/GetStarted_Scene.unity` et les dossiers `Assets/Tutorials`, `Assets/SourceFiles` (sauf les réglages de rendu dans `Assets/SourceFiles/Settings`, utilisés par le jeu) ;
+- la scène `Assets/Scenes/Mario.unity` et ses scripts (`Joueur.cs`, `GestionPartie.cs`, `Generateur.cs`…) : un premier essai abandonné au profit du Rocket League.
+
+Le jeu noté est uniquement la scène `Assets/Scenes/RocketLeague.unity` et les scripts du dossier `Assets/Scripts/RocketLeague/`.
 
 ## Crédits
 
