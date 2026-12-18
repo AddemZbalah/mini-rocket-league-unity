@@ -15,6 +15,7 @@ public class GestionMatch : MonoBehaviour
     public Transform pointBallon;
     public Voiture voiture;
     public Adversaire adversaire;
+    public Ballon ballon;      // le ballon en jeu (recréé après chaque but)
     public GameObject effetBut;
 
     public TMP_Text texteScore;
@@ -39,24 +40,31 @@ public class GestionMatch : MonoBehaviour
     {
         Time.timeScale = 1f;
         hautParleur = GetComponent<AudioSource>();
-        if (texteFin != null) texteFin.text = "";
-        if (texteMessage != null) texteMessage.text = "";
-        if (panneauPause != null) panneauPause.SetActive(false);
-        NouveauBallon();
+        texteFin.text = "";
+        texteMessage.text = "";
+        panneauPause.SetActive(false);
         // Au lancement, on montre les règles : le match attend Entrée
-        if (panneauRegles != null) panneauRegles.SetActive(true);
+        panneauRegles.SetActive(true);
+        NouveauBallon();
         Afficher();
-    }
-
-    bool ReglesAffichees()
-    {
-        return panneauRegles != null && panneauRegles.activeSelf;
     }
 
     // Les voitures ont le droit de bouger ?
     public bool PeutJouer()
     {
-        return !partieTerminee && !ReglesAffichees() && Time.timeScale > 0f;
+        if (partieTerminee)
+        {
+            return false;
+        }
+        if (panneauRegles.activeSelf)
+        {
+            return false;
+        }
+        if (enPause)
+        {
+            return false;
+        }
+        return true;
     }
 
     void Update()
@@ -69,30 +77,44 @@ public class GestionMatch : MonoBehaviour
             return;
         }
 
-        // Écran des règles : Entrée pour jouer, H pour le revoir pendant le match
-        if (ReglesAffichees())
+        // Écran des règles : Entrée pour jouer
+        if (panneauRegles.activeSelf)
         {
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.H))
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.H))
             {
                 panneauRegles.SetActive(false);
             }
             return;
         }
-        if (!partieTerminee && !enPause && Input.GetKeyDown(KeyCode.H) && panneauRegles != null)
+
+        if (partieTerminee)
+        {
+            return;
+        }
+
+        // H : revoir les règles pendant le match
+        if (enPause == false && Input.GetKeyDown(KeyCode.H))
         {
             panneauRegles.SetActive(true);
             return;
         }
 
-        // Échap : pause
-        if (!partieTerminee && Input.GetKeyDown(KeyCode.Escape))
+        // Échap : pause (séance 8)
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            enPause = !enPause;
-            Time.timeScale = enPause ? 0f : 1f;
-            if (panneauPause != null) panneauPause.SetActive(enPause);
+            if (enPause == false)
+            {
+                enPause = true;
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                enPause = false;
+                Time.timeScale = 1f;
+            }
+            panneauPause.SetActive(enPause);
         }
-
-        if (partieTerminee)
+        if (enPause)
         {
             return;
         }
@@ -114,8 +136,8 @@ public class GestionMatch : MonoBehaviour
             if (attenteBallon <= 0f)
             {
                 NouveauBallon();
-                if (voiture != null) voiture.Replacer();
-                if (adversaire != null) adversaire.Replacer();
+                voiture.Replacer();
+                adversaire.Replacer();
             }
             return;
         }
@@ -159,7 +181,14 @@ public class GestionMatch : MonoBehaviour
         if (pourBleu)
         {
             butsBleu = butsBleu + valeur;
-            Message(valeur > 1 ? "BUT EN BOOST ! x2" : "BUT !", 2.5f);
+            if (valeur > 1)
+            {
+                Message("BUT EN BOOST ! x2", 2.5f);
+            }
+            else
+            {
+                Message("BUT !", 2.5f);
+            }
         }
         else
         {
@@ -176,7 +205,14 @@ public class GestionMatch : MonoBehaviour
 
         if (prolongation)
         {
-            Terminer(pourBleu ? "Gagné !" : "Perdu");
+            if (pourBleu)
+            {
+                Terminer("Gagné !");
+            }
+            else
+            {
+                Terminer("Perdu");
+            }
         }
         else if (butsBleu >= butsPourGagner)
         {
@@ -196,7 +232,8 @@ public class GestionMatch : MonoBehaviour
     {
         if (prefabBallon != null && pointBallon != null)
         {
-            Instantiate(prefabBallon, pointBallon.position, Quaternion.identity);
+            GameObject objet = Instantiate(prefabBallon, pointBallon.position, Quaternion.identity);
+            ballon = objet.GetComponent<Ballon>();
         }
     }
 
@@ -212,7 +249,7 @@ public class GestionMatch : MonoBehaviour
     public void Terminer(string message)
     {
         partieTerminee = true;
-        if (texteMessage != null) texteMessage.text = "";
+        texteMessage.text = "";
         if (texteFin != null)
         {
             texteFin.text = message + "\n<size=40%>" + butsBleu + " - " + butsOrange + "</size>\n<size=50%>Appuie sur R</size>";

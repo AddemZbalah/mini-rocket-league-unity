@@ -26,3 +26,7 @@
 *.opendb
 *.VC.db
 crashlytics-buildsettings.properties
+
+# Outils d'éditeur (hors projet)
+/Outils_editeur/
+/Sauvegarde_scripts_avant_Mario/

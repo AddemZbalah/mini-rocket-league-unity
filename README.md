@@ -40,11 +40,18 @@ Des pastilles de boost apparaissent pendant le match : roule dessus pour remplir
 | La fin, ou un changement d'état, est visible à l'écran | Score, chrono, jauge de boost, « BUT ! », prolongation, Gagné / Perdu + R |
 | La règle se comprend en jouant | Écran des règles au lancement (touche H) |
 
-## Organisation
+## Le code (`Assets/Scripts/RocketLeague/`)
 
-- `Assets/Scripts/RocketLeague/` : les scripts du jeu
-- `Assets/Editor/ConstruireRocketLeague.cs` : menu **Rocket League > Construire l'arène**, qui reconstruit la scène
-- `Assets/Scenes/RocketLeague.unity` : la scène du jeu
+| Script | Rôle | Gestes du cours utilisés |
+|---|---|---|
+| `Voiture.cs` | conduite, saut, dash, boost, frappe du ballon | Rigidbody et `linearVelocity` (séance 3), `Physics.Raycast` pour le sol (3), `transform.Rotate` (2), `OnTriggerEnter` + `GetComponent` (5) |
+| `Adversaire.cs` | le bot orange | `LookRotation` (4), `linearVelocity` (3), `OnCollisionEnter` |
+| `CameraVoiture.cs` | caméra derrière la voiture, caméra ballon | `LateUpdate`, `TransformPoint` + `Lerp` (4) |
+| `GenerateurBoost.cs` | fait apparaître les pastilles de boost | chrono en `float`, tableau de points, `Instantiate` / `Destroy` (6) |
+| `Boost.cs`, `Ballon.cs` | données portées par les objets | comme `Valeur.cs` (5) |
+| `But.cs` | trigger au fond des cages | `OnTriggerEnter` (5) |
+| `GestionMatch.cs` | score, chrono, règles, pause, fin, R | textes de l'interface (7), `Terminer`, R + `LoadScene`, Échap + `timeScale`, son `PlayOneShot` (8) |
+| `Clignoter.cs` | fait clignoter « Appuie sur Entrée » | `Mathf.Sin` (2) |
 
 ## Crédits
 

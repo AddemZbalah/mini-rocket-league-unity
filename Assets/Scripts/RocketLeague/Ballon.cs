@@ -1,24 +1,24 @@
 using UnityEngine;
 
-// Le ballon. Il retient si la dernière frappe était en boost (but x2),
-// et sa vitesse est limitée pour qu'il ne traverse pas les murs.
+// Le ballon. Il retient si la dernière frappe était en boost (but x2).
+// Sa vitesse est limitée pour qu'il ne traverse pas les murs.
 public class Ballon : MonoBehaviour
 {
     public bool frappeEnBoost;
     public float vitesseMax = 32f;
 
-    Rigidbody rb;
+    Rigidbody corps;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        corps = GetComponent<Rigidbody>();
     }
 
-    void FixedUpdate()
+    void Update()
     {
-        if (rb.linearVelocity.magnitude > vitesseMax)
+        if (corps.linearVelocity.magnitude > vitesseMax)
         {
-            rb.linearVelocity = rb.linearVelocity.normalized * vitesseMax;
+            corps.linearVelocity = corps.linearVelocity.normalized * vitesseMax;
         }
     }
 }
