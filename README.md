@@ -2,6 +2,12 @@
 
 Jeu 3D réalisé avec Unity, pour le projet de BUT3 MMI (IUT de Limoges).
 
+## Le projet
+
+Je voulais refaire en très simple **Rocket League** : du football avec des voitures. On conduit une petite voiture dans une arène fermée et on doit pousser un gros ballon dans la cage adverse, contre un bot. J'ai repris ce qui fait l'identité du vrai jeu (le boost, le saut, le dash en l'air, les buts qui explosent) en le ramenant aux gestes vus en cours : un Rigidbody, des triggers, un générateur d'objets, une interface et une fin de partie.
+
+La règle en une phrase : **marquer 3 buts dans la cage orange avant la fin des 2 minutes.**
+
 ## ▶ Jouer
 
 - **Dans le navigateur :** https://addemzbalah.github.io/mini-rocket-league-unity/
@@ -40,6 +46,31 @@ Des pastilles de boost apparaissent pendant le match : roule dessus pour remplir
 | Au moins un objet est créé pendant la partie | `GenerateurBoost.cs` (pastilles), le ballon après chaque but, l'explosion de but (`GestionMatch.cs`) |
 | La fin, ou un changement d'état, est visible à l'écran | Score, chrono, jauge de boost, « BUT ! », prolongation, Gagné / Perdu + R |
 | La règle se comprend en jouant | Écran des règles au lancement (touche H) |
+
+## Ce que j'ai réussi
+
+- Une voiture qui se conduit au clavier (ZQSD), avec un **saut**, un **double saut qui fait un dash** comme dans Rocket League, et un **boost** qui se vide et se recharge.
+- Un **bot adversaire** qui attaque le ballon et défend sa cage, réglé pour être un minimum difficile sans être imbattable.
+- Des **pastilles de boost** qui apparaissent pendant le match, à des points fixes du terrain.
+- Les **buts** : détection par trigger, score, explosion, ballon remis au centre, et but en boost qui compte double.
+- L'**interface** : score, chrono, jauge de boost, écran des règles, pause, prolongation en cas d'égalité, écran Gagné / Perdu et R pour recommencer.
+- Des modèles 3D de l'Asset Store pour la voiture (recolorée en bleu et orange) et le ballon.
+- Une **version jouable dans le navigateur** (GitHub Pages) et une version Windows.
+
+## Ce que je n'ai pas réussi ou pas eu le temps de faire
+
+- **Rouler sur les murs et le plafond** comme dans le vrai jeu : la voiture reste collée au sol. Il aurait fallu changer la gravité selon la surface touchée, ce qui dépassait ce qu'on a vu en cours.
+- **Voler avec le boost (les « aerials »)** : le boost pousse seulement vers l'avant de la voiture, on ne peut pas s'en servir pour monter dans les airs et contrôler la voiture en vol.
+- **Les démolitions** : dans Rocket League, foncer sur une voiture à pleine vitesse la détruit. Ici, les voitures se poussent juste.
+- **Le multijoueur** : pas de 2 contre 2, ni d'écran partagé, ni de jeu en ligne. On joue seul contre un seul bot.
+- **Le replay du but** : je voulais revoir le but au ralenti après chaque but, mais je n'ai pas réussi à enregistrer les positions des objets pour les rejouer.
+- **Le menu de personnalisation** (choisir sa voiture, ses couleurs, ses roues) : la voiture est toujours la même, seule la couleur change entre le joueur et le bot.
+- **Le compte à rebours de l'engagement** : je l'avais fait, puis je l'ai retiré parce qu'il ralentissait trop les relances après chaque but.
+
+Difficultés rencontrées en route :
+- J'ai d'abord commencé un **Mario** en vue du dessus, que j'ai abandonné parce que le gameplay n'était pas assez amusant (la scène `Mario.unity` est restée dans le projet).
+- Au début, la voiture **tournait parfois toute seule sur elle-même** et le bot **sautait beaucoup trop haut** : j'ai dû revoir la physique (remettre la rotation du Rigidbody à zéro à chaque image et baisser la force de saut du bot).
+- La première **version web n'affichait que le ciel** : le terrain et les voitures étaient invisibles. Le problème venait des réglages de qualité utilisés pour le Web, qu'il a fallu corriger.
 
 ## Le code (`Assets/Scripts/RocketLeague/`)
 
