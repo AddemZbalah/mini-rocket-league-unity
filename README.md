@@ -13,7 +13,7 @@ La règle en une phrase : **marquer 3 buts dans la cage orange avant la fin des 
 - **Dans le navigateur :** https://addemzbalah.github.io/mini-rocket-league-unity/
   Attendre la fin du chargement, **cliquer dans le jeu** (pour que le clavier soit pris en compte), puis appuyer sur **Entrée**.
 - **Sur Windows :** télécharger [`Builds/MiniRocketLeague-Windows.zip`](Builds/MiniRocketLeague-Windows.zip), le dézipper puis lancer `MiniRocketLeague.exe`.
-- **Dans Unity :** ouvrir le dossier du dépôt avec **Unity 6000.5.10f1**, puis la scène `Assets/Scenes/RocketLeague.unity` et appuyer sur Play.
+- **Dans Unity :** cloner le dépôt (ou le télécharger en ZIP), puis l'ajouter dans Unity Hub et l'ouvrir avec **Unity 6000.5.10f1**. Le premier chargement prend quelques minutes. La scène du jeu (`Assets/Scenes/RocketLeague.unity`) s'ouvre automatiquement : il suffit d'appuyer sur **Play**, puis sur **Entrée**.
 
 ## La règle
 
