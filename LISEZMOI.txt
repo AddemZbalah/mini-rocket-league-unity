@@ -1,5 +1,5 @@
 MINI ROCKET LEAGUE
-Scène : Assets/Scenes/RocketLeague.unity (première de la Scene List) - Unity 6000.6.8f1
+Scène : Assets/Scenes/RocketLeague.unity (première de la Scene List) - Unity 6000.5.10f1
 
 Règle : marque 3 buts dans la cage ORANGE avant la fin des 2:00, pendant que le bot orange
 attaque ta cage bleue. Un but tiré en boost compte double. Égalité = prolongation (but en or).

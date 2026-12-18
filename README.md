@@ -7,7 +7,7 @@ Jeu 3D réalisé avec Unity, pour le projet de BUT3 MMI (IUT de Limoges).
 - **Dans le navigateur :** https://addemzbalah.github.io/mini-rocket-league-unity/
   Attendre la fin du chargement, **cliquer dans le jeu** (pour que le clavier soit pris en compte), puis appuyer sur **Entrée**.
 - **Sur Windows :** télécharger [`Builds/MiniRocketLeague-Windows.zip`](Builds/MiniRocketLeague-Windows.zip), le dézipper puis lancer `MiniRocketLeague.exe`.
-- **Dans Unity :** ouvrir le dossier du dépôt avec **Unity 6000.6.8f1**, puis la scène `Assets/Scenes/RocketLeague.unity` et appuyer sur Play.
+- **Dans Unity :** ouvrir le dossier du dépôt avec **Unity 6000.5.10f1**, puis la scène `Assets/Scenes/RocketLeague.unity` et appuyer sur Play.
 
 ## La règle
 
