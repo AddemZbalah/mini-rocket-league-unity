@@ -58,6 +58,7 @@ Des pastilles de boost apparaissent pendant le match : roule dessus pour remplir
 
 Le projet est parti du modèle de tutoriel de Unity (« Get Started »). Ces éléments ne font **pas** partie du jeu :
 - la scène `Assets/Scenes/GetStarted_Scene.unity` et le dossier `Assets/Tutorials`. Du dossier `Assets/SourceFiles`, le jeu n'utilise que les réglages de rendu (`Settings`), la police (`Fonts`) et quelques sons (`SoundFX`) ;
+- `Assets/Editor/OuvrirRocketLeague.cs` : petit script d'éditeur (pas utilisé dans le jeu) qui ouvre automatiquement la scène RocketLeague à l'ouverture du projet ;
 - la scène `Assets/Scenes/Mario.unity` et ses scripts (`Joueur.cs`, `GestionPartie.cs`, `Generateur.cs`…) : un premier essai abandonné au profit du Rocket League.
 
 Le jeu noté est uniquement la scène `Assets/Scenes/RocketLeague.unity` et les scripts du dossier `Assets/Scripts/RocketLeague/`.
