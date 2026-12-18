@@ -1,0 +1,14 @@
+MINI ROCKET LEAGUE
+Scène : Assets/Scenes/RocketLeague.unity (première de la Scene List) - Unity 6000.6.8f1
+
+Règle : marque 3 buts dans la cage ORANGE avant la fin des 2:00, pendant que le bot orange
+attaque ta cage bleue. Un but tiré en boost compte double. Égalité = prolongation (but en or).
+Les pastilles de boost apparaissent pendant le match : roule dessus pour remplir ta jauge.
+
+Touches : Z/S avancer-reculer, Q/D tourner, Espace sauter (2e saut en l'air + direction = dash), Maj boost,
+C caméra ballon, Échap pause, H règles, Entrée commencer, R recommencer à la fin.
+
+Fin : 3 buts = Gagné, 3 buts orange = Perdu, chrono à 0 = résultat selon le score.
+
+Modèles 3D (Unity Asset Store, Standard EULA) : voiture "PROMETEO: Car Controller" par Mena
+(texture recolorée bleu/orange), ballon "Low Polygon Soccer Ball" par Ahmet Gencoglu.
